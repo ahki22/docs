@@ -1,47 +1,52 @@
 ---
 title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+sidebarTitle: "Quickstart"
+description: "A short first-run guide for Nightcord settings, plugins, themes, updates, and backups."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
-
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+After you install and inject Nightcord, use this walkthrough to confirm the client is loaded and configure the basics.
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
-
-    ```bash
-    npm install your-package
-    ```
+  <Step title="Open Nightcord Settings">
+    Open Discord User Settings. Find the **Nightcord Settings** section added by the required `Settings` plugin.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
-
-    ```bash
-    your-cli init
-    ```
+  <Step title="Check the main tab">
+    Open **Nightcord**. Use quick actions for **Notification Log**, **Edit QuickCSS**, **Relaunch Discord**, **Open Settings Folder**, and **View Source Code** when they are available for your build target.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
-
-    ```bash
-    your-cli start
-    ```
+  <Step title="Enable a plugin">
+    Open **Plugins**. Search by name, description, acronym, tag, or type. The filter can show stock plugins, Nightcord plugins, enabled plugins, disabled plugins, new plugins, and API plugins.
+  </Step>
+  <Step title="Edit QuickCSS or add a theme">
+    Open **Themes**. Use QuickCSS for small local CSS changes, or add theme files and theme links depending on your target.
+  </Step>
+  <Step title="Back up your configuration">
+    Open **Backup & Restore**. Export all settings, plugin settings, QuickCSS, or DataStore data before testing large changes.
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## First plugin ideas
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+Try small, reversible plugins before enabling a large stack:
+
+| Goal | Where to look |
+|---|---|
+| Improve message controls | Search tags such as `Chat`, `Utility`, or `Shortcuts`. |
+| Improve privacy behavior | Search the `Privacy` tag and review each plugin description. |
+| Improve voice or media | Search `Voice`, `Media`, or known plugin names such as `VolumeBooster`. |
+| Use AI features | Enable `NightcordAI` and add your Groq API key in plugin settings. |
+| Improve development workflow | Search `Developers`, `Console`, or enable Patch Helper in a non-standalone build. |
+
+<Tip>
+  Plugins with Webpack patches may require a restart when toggled. The Plugins tab shows a restart prompt when a change cannot be applied live.
 </Tip>
+
+## Recommended safety loop
+
+1. Export a backup from **Backup & Restore**.
+2. Enable one plugin or theme at a time.
+3. Restart Discord if the UI asks for it.
+4. If something breaks, disable the last change or restore your backup.
+
+<Note>
+  Nightcord settings are local to your client unless you explicitly enable cloud sync.
+</Note>

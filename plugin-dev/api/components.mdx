@@ -1,0 +1,125 @@
+---
+title: "UI Components"
+sidebarTitle: "Components & UI"
+description: "Build beautiful settings menus and plugin UIs using Nightcord's built-in components."
+---
+
+Nightcord runs directly within Discord's React tree. To ensure your plugins look native and don't break when Discord updates its CSS, you should always use the UI components provided by Nightcord and `@webpack/common`.
+
+## React Basics in Nightcord
+
+Because Discord uses React, you build UIs in Nightcord using React functional components. The `React` object is exported from `@webpack/common`.
+
+```tsx
+import { React } from "@webpack/common";
+import { Button } from "@components/Button";
+
+export function MyCustomUI() {
+    return (
+        <div style={{ padding: "16px" }}>
+            <Button 
+                onClick={() => console.log("Clicked!")}
+                color={Button.Colors.BRAND}
+            >
+                Hello Nightcord
+            </Button>
+        </div>
+    );
+}
+```
+
+## Nightcord Component Library (`@components/*`)
+
+Nightcord exposes wrappers around Discord's internal components. These are strictly typed and safe to use.
+
+### `Button`
+The standard Discord button.
+```tsx
+import { Button } from "@components/Button";
+
+<Button 
+    size={Button.Sizes.LARGE} 
+    color={Button.Colors.RED} 
+    look={Button.Looks.OUTLINED}
+    onClick={handleClick}
+>
+    Delete Something
+</Button>
+```
+
+### `Text`
+Used for almost all text rendering. Automatically uses Discord's font and color variables.
+```tsx
+import { Text } from "@components/Text";
+
+<Text variant="text-md/bold" color="text-danger">
+    Warning: This action is irreversible.
+</Text>
+```
+
+### `Tooltip`
+Wrap any element in a tooltip.
+```tsx
+import { Tooltip } from "@components/Tooltip";
+
+<Tooltip text="Click me to copy ID" position="top">
+    {(props) => (
+        <div {...props} onClick={copyId}>
+            User: 123456789
+        </div>
+    )}
+</Tooltip>
+```
+
+### `Forms`
+For building settings interfaces manually (though `definePluginSettings` is preferred).
+```tsx
+import { FormItem, FormTitle, FormText } from "@components/Forms";
+import { Switch } from "@components/Switch";
+
+<FormItem>
+    <FormTitle>Enable Super Mode</FormTitle>
+    <FormText>This will make everything awesome.</FormText>
+    <Switch 
+        checked={isEnabled} 
+        onChange={val => setEnabled(val)} 
+    />
+</FormItem>
+```
+
+## Modals
+
+Opening native Discord modals is easy with `@utils/modal`.
+
+```tsx
+import { openModal, ModalRoot, ModalHeader, ModalContent, ModalCloseButton } from "@utils/modal";
+import { Text } from "@components/Text";
+
+function showMyModal() {
+    openModal((props) => (
+        <ModalRoot {...props} size="medium">
+            <ModalHeader>
+                <Text variant="heading-lg/semibold">Nightcord Modal</Text>
+                <ModalCloseButton onClick={props.onClose} />
+            </ModalHeader>
+            <ModalContent>
+                <Text>This is a native looking modal injected by Nightcord!</Text>
+            </ModalContent>
+        </ModalRoot>
+    ));
+}
+```
+
+## Notifications (Toasts)
+
+Nightcord provides a built-in toast API for quick feedback.
+
+```typescript
+import { showToast } from "@api/Notifications";
+
+showToast({
+    title: "Success",
+    content: "Plugin data saved successfully.",
+    type: "success" // can be "success", "error", "info", "warning"
+});
+```

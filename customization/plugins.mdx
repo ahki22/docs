@@ -1,0 +1,77 @@
+---
+title: "Plugins"
+sidebarTitle: "Plugins"
+description: "Manage Nightcord plugins and understand how bundled plugin folders map to the source tree."
+---
+
+Nightcord plugins are compiled into the client from the repository. The plugin browser is not a separate marketplace; it reflects the plugins that the build system discovers.
+
+## Plugin sources
+
+| Source folder | Shown as | Notes |
+|---|---|---|
+| `src/plugins` | Stock plugins | Vencord-style plugins included by the fork. |
+| `src/nightcordplugins` | Nightcord plugins | Nightcord-specific bundled plugins in this repository. |
+
+Platform suffixes such as `.desktop`, `.web`, `.dev`, `.discordDesktop`, and `.vesktop` control whether a plugin is included in a build.
+
+## Browse plugins
+
+<Steps>
+  <Step title="Open Plugins">
+    Go to Discord User Settings, then open **Nightcord Settings > Plugins**.
+  </Step>
+  <Step title="Search or filter">
+    Use the search box to match plugin names, descriptions, acronyms, and search terms. Use filters for enabled, disabled, stock, Nightcord, new, and API plugins.
+  </Step>
+  <Step title="Open plugin details">
+    Use the info icon for a description, authors, tags, source type, and links.
+  </Step>
+  <Step title="Configure settings">
+    Use the cog wheel when a plugin exposes a `settings` schema.
+  </Step>
+</Steps>
+
+## Enable and disable plugins
+
+Each plugin card has a toggle. Most plugins can start or stop without a full reload, but plugins with Webpack patches often require a restart to apply cleanly.
+
+<Tip>
+  The Plugins tab shows a restart banner when a change needs a reload. Restart from the banner instead of stacking more changes blindly.
+</Tip>
+
+## Nightcord exclusive plugins
+
+Some plugins are unique to Nightcord and not found in stock Vencord:
+
+| Plugin | Description |
+|---|---|
+| **NightcordAI** | AI chat powered by Groq. Replaces the Shop button in the DM panel. Requires a Groq API key. |
+| **VoiceDictation** | Real-time voice-to-text via Groq Whisper. Uses the same API key as NightcordAI. |
+
+## API plugins
+
+Some plugins are APIs used by other plugins. Examples include APIs for chat buttons, context menus, badges, message accessories, message popovers, header buttons, and profile sections.
+
+Declarative plugin fields automatically enable the matching API plugin. Imperative `add*` and `remove*` calls require an explicit `dependencies` entry in the plugin object.
+
+## Plugin metadata
+
+The build generates plugin metadata from source. After adding, moving, or renaming plugins, run:
+
+```bash
+pnpm generatePluginJson
+```
+
+## Editing plugins safely
+
+- Keep new plugins in a folder with `index.ts` or `index.tsx`.
+- Use `export default definePlugin({ ... })`.
+- Use `Devs` for authors in mergeable plugins.
+- Prefer declarative plugin fields over manual lifecycle registration.
+- Pair every side effect from `start()` with cleanup in `stop()`.
+- Search existing utilities before adding helpers.
+
+<Warning>
+  Plugins run in the Discord client context. Review source before enabling unfamiliar plugin code, especially in forks.
+</Warning>

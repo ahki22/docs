@@ -1,0 +1,37 @@
+---
+title: "Publishing your Plugin"
+sidebarTitle: "Publishing"
+description: "How to share your Nightcord plugin with the community or get it bundled in the client."
+---
+
+Once you've built a plugin in `src/nightcordplugins` and tested it thoroughly, you might want to share it.
+
+## 1. Local Distribution (Forks)
+
+Since Nightcord compiles plugins directly into the client, you can share your plugin by pushing it to a public fork of the Nightcord repository.
+
+1. Fork the [Nightcord repository](https://source.nightcord.st/nightcord/nightcord).
+2. Commit your plugin inside `src/nightcordplugins`.
+3. Share your fork's URL. Users can clone your fork, run `pnpm build`, and inject it to use your plugin.
+
+## 2. Pull Request to Nightcord
+
+If your plugin is widely useful, stable, and respects Discord's TOS and user privacy, you can submit a Pull Request to have it officially bundled in Nightcord.
+
+### PR Requirements
+
+1. **Code Quality**: Your plugin must be written in TypeScript, using proper typings.
+2. **No Memory Leaks**: Ensure all patches (`Patcher`), DOM elements, and Flux subscriptions (`FluxDispatcher`) are properly reverted or unsubscribed in your plugin's `stop()` method. Using Declarative APIs avoids this issue entirely.
+3. **SPDX Header**: Every file must have the Nightcord copyright header.
+4. **Metadata**: Run `pnpm generatePluginJson` before committing to ensure the metadata is up to date.
+5. **Authorship**: You must add yourself to `src/utils/constants.ts` under the developer lists (e.g., `EquicordDevs` or `Devs`) and use that ID in your plugin's `authors` array. Do NOT leave `{ name: "Nightcord", id: 0n }` if you are submitting a PR — take credit for your work!
+
+### Submitting
+
+1. Push your branch to Gitea.
+2. Open a Pull Request targeting the `main` branch.
+3. Describe what your plugin does, how to test it, and include screenshots or videos if it adds UI elements.
+
+## 3. Maintenance
+
+If your plugin is accepted, remember that Discord updates frequently. You may need to submit future PRs to fix Webpack patches if Discord changes their internal modules. Use Patch Helper during development to verify your Webpack regex matches.

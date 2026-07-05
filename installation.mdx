@@ -1,0 +1,126 @@
+---
+title: "Install Nightcord"
+sidebarTitle: "Installation"
+description: "Install Nightcord with the official installer, build it from source, inject it into Discord desktop, or create a browser extension build."
+---
+
+Nightcord has two installation paths. Most users can use the official installer from the website, while contributors can build directly from source.
+
+<Button href="https://nightcord.st/download">
+  Download Nightcord
+</Button>
+
+<Button href="https://source.nightcord.st/nightcord/nightcord">
+  View Nightcord source code
+</Button>
+
+## Official installer
+
+The easiest way to install Nightcord is through the official download page at [nightcord.st/download](https://nightcord.st/download). Choose your platform (Windows, macOS, or Firefox) and follow the on-screen instructions.
+
+<Info>
+  The source code lives at [nightcord/nightcord](https://source.nightcord.st/nightcord/nightcord) on Gitea. Use the source flow below when you are developing, auditing, or building a custom version.
+</Info>
+
+## Source build
+
+### Requirements
+
+- Git.
+- Node.js 22 or newer.
+- `pnpm` 9 or newer.
+- Discord desktop if you plan to use `pnpm inject`.
+
+Install `pnpm` if you do not already have it:
+
+```bash
+npm i -g pnpm
+```
+
+<Warning>
+  After installing dependencies, do not run the build or injector from an administrator or root terminal unless you know exactly why you need to. The source injector operates on your user-level Discord installation.
+</Warning>
+
+## Clone and install
+
+```bash
+git clone https://source.nightcord.st/nightcord/nightcord
+cd nightcord
+pnpm install --frozen-lockfile
+```
+
+## Desktop build
+
+Build the desktop bundle:
+
+```bash
+pnpm build
+```
+
+Inject the built bundle into Discord desktop:
+
+```bash
+pnpm inject
+```
+
+Fully quit Discord, then launch it again. Open User Settings and look for the **Nightcord Settings** section. It should contain tabs such as **Nightcord**, **Plugins**, **Themes**, **Updater**, **Cloud**, and **Backup & Restore**.
+
+## Web build
+
+Build the browser extension target:
+
+```bash
+pnpm buildWeb
+```
+
+After the build finishes, check `dist` for the generated browser extension output. Load the matching unpacked extension or archive through your browser's extension developer tools.
+
+<Info>
+  The Firefox extension is also available directly from the [Firefox Add-ons store](https://addons.mozilla.org/fr/firefox/addon/nightcord/). Use the browser extension link on the download page.
+</Info>
+
+## Development builds
+
+Use watch mode while editing source:
+
+```bash
+pnpm watch
+```
+
+For web builds:
+
+```bash
+pnpm watchWeb
+```
+
+## Validate your build
+
+Use the targeted checks while developing:
+
+```bash
+pnpm testTsc
+pnpm lint
+pnpm lint-styles
+pnpm lint:patches
+pnpm generatePluginJson
+```
+
+The full `pnpm test` script is heavier. It builds standalone output, runs type checks and linters, and regenerates plugin metadata.
+
+## Remove or repair injection
+
+If you need to remove the desktop injection:
+
+```bash
+pnpm uninject
+```
+
+If Discord was updated or the install state looks inconsistent:
+
+```bash
+pnpm repair
+```
+
+<Warning>
+  Client mods may violate Discord's Terms of Service. Use Nightcord at your own risk.
+</Warning>

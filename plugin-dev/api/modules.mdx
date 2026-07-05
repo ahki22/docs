@@ -1,0 +1,82 @@
+---
+title: "Webpack Modules"
+sidebarTitle: "Modules & Stores"
+description: "How to find and interact with Discord's internal Webpack modules and Flux stores in Nightcord."
+---
+
+Nightcord operates within Discord's Electron client by interacting directly with Discord's internal Webpack bundle. To manipulate the UI or access data (like the current channel, user profile, or messages), you must find the correct module.
+
+## The `@webpack` namespace
+
+Nightcord provides a powerful Webpack searching API through `@webpack`. This is faster and safer than traversing Discord's module cache manually.
+
+### `findByProps(...props)`
+
+The most common way to find a module is by looking for specific exported property names.
+
+```typescript
+import { findByProps } from "@webpack";
+
+// Finds a module that exports 'getChannel' and 'hasChannel'
+const ChannelStore = findByProps("getChannel", "hasChannel");
+const channel = ChannelStore.getChannel("1234567890");
+```
+
+### `findByStoreName(name)`
+
+Discord uses Flux stores to manage state. You can easily find these by their internal store name.
+
+```typescript
+import { findByStoreName } from "@webpack";
+
+const UserStore = findByStoreName("UserStore");
+const currentUser = UserStore.getCurrentUser();
+```
+
+### Lazy Searching
+
+To improve startup performance, always use lazy finders if you only need the module inside an event callback or React render function. A lazy finder returns a proxy that resolves the module only when you first access it.
+
+```typescript
+import { findByPropsLazy } from "@webpack";
+
+const MessageActions = findByPropsLazy("jumpToMessage", "_sendMessage");
+
+// The Webpack search happens exactly at the moment this is called:
+MessageActions._sendMessage("123456789", { content: "Hello from Nightcord!" });
+```
+
+## Common Stores (`@webpack/common`)
+
+Nightcord pre-maps the most commonly used Discord modules and stores in `@webpack/common`. Always use these instead of searching for them manually.
+
+| Export | What it is | Example Usage |
+|---|---|---|
+| `React` | Discord's internal React instance | `React.createElement()` |
+| `ReactDOM` | Discord's internal ReactDOM | `ReactDOM.render()` |
+| `Flux` | Discord's Flux architecture | `Flux.Store` |
+| `FluxDispatcher` | The central event bus | `FluxDispatcher.subscribe()` |
+| `UserStore` | Holds all user objects | `UserStore.getUser(id)` |
+| `ChannelStore` | Holds all channels | `ChannelStore.getChannel(id)` |
+| `SelectedChannelStore` | Tracks the active channel | `SelectedChannelStore.getChannelId()` |
+| `GuildStore` | Holds server data | `GuildStore.getGuild(id)` |
+| `MessageStore` | Message cache | `MessageStore.getMessages(channelId)` |
+
+### Example using common stores:
+
+```typescript
+import { UserStore, SelectedChannelStore } from "@webpack/common";
+
+export function getCurrentChannelAndUser() {
+    const currentChannelId = SelectedChannelStore.getChannelId();
+    const me = UserStore.getCurrentUser();
+    
+    return { channelId: currentChannelId, user: me };
+}
+```
+
+## Patching Modules
+
+Finding modules is only half the battle. Often, you need to modify how they behave. Nightcord handles this through `patcher`. However, for most UI elements, you should use **Declarative APIs** (like `renderMessageDecoration`) instead of manual Webpack patching.
+
+If you must patch a module manually, ensure you clean up your patches in the `stop()` method of your plugin.

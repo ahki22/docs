@@ -1,0 +1,115 @@
+---
+title: "Events and Dispatcher"
+sidebarTitle: "Events & Flux"
+description: "Intercept, listen to, and modify Discord's internal Flux events in your Nightcord plugins."
+---
+
+Discord uses the Flux architecture. Every action (receiving a message, switching channels, changing voice state) fires an event through the `FluxDispatcher`.
+
+Nightcord provides multiple ways to interact with these events securely and reliably.
+
+## The Declarative `flux` Field
+
+The easiest and safest way to listen to Flux events is using the `flux` property in your plugin definition. Nightcord will automatically subscribe when your plugin starts and unsubscribe when it stops.
+
+```typescript
+import definePlugin from "@utils/types";
+
+export default definePlugin({
+    name: "EventLogger",
+    description: "Logs when you switch channels.",
+    authors: [{ name: "Nightcord", id: 0n }],
+
+    flux: {
+        // The key is the event name
+        "CHANNEL_SELECT"(event) {
+            console.log("Switched to channel:", event.channelId);
+        },
+        "MESSAGE_CREATE"(event) {
+            if (event.message.content.includes("nightcord")) {
+                console.log("Someone mentioned nightcord!");
+            }
+        }
+    }
+});
+```
+
+## Manual FluxDispatcher Subscriptions
+
+If you need dynamic subscriptions (e.g. subscribing to an event only when a specific UI is open), you can use `FluxDispatcher` directly from `@webpack/common`.
+
+```typescript
+import { FluxDispatcher } from "@webpack/common";
+
+function onTypingStart(event) {
+    console.log(`User ${event.userId} started typing in ${event.channelId}`);
+}
+
+// Subscribe
+FluxDispatcher.subscribe("TYPING_START", onTypingStart);
+
+// ALWAYS remember to unsubscribe when done
+FluxDispatcher.unsubscribe("TYPING_START", onTypingStart);
+```
+
+<Warning>
+  Memory leaks are common when using manual subscriptions. If you subscribe to an event in `start()`, you **must** unsubscribe in `stop()`.
+</Warning>
+
+## Intercepting and Modifying Events
+
+Sometimes, listening is not enough — you need to change the event data before Discord processes it, or stop the event entirely. Nightcord provides a powerful interception API.
+
+### `addInterceptor`
+
+```typescript
+import { addInterceptor, removeInterceptor } from "@api/Flux";
+
+let interceptor;
+
+export default definePlugin({
+    name: "AntiDelete",
+    description: "Prevents message deletion events from reaching Discord.",
+    authors: [{ name: "Nightcord", id: 0n }],
+    
+    start() {
+        interceptor = addInterceptor("MESSAGE_DELETE", (event) => {
+            // By returning false, we drop the event completely.
+            // Discord will never know the message was deleted.
+            console.log(`Prevented deletion of message: ${event.id}`);
+            return false; 
+        });
+    },
+    
+    stop() {
+        if (interceptor) removeInterceptor("MESSAGE_DELETE", interceptor);
+    }
+});
+```
+
+### Modifying Event Data
+
+You can also mutate the event object inside an interceptor.
+
+```typescript
+addInterceptor("MESSAGE_CREATE", (event) => {
+    // Force all incoming messages to be uppercase locally
+    if (event.message && event.message.content) {
+        event.message.content = event.message.content.toUpperCase();
+    }
+});
+```
+
+## Important Flux Events
+
+Here are some of the most frequently used Flux events in plugin development:
+
+| Event Name | Fired When | Useful Payload Properties |
+|---|---|---|
+| `MESSAGE_CREATE` | A new message is received | `message`, `channelId` |
+| `MESSAGE_UPDATE` | A message is edited | `message`, `channelId` |
+| `MESSAGE_DELETE` | A message is deleted | `id`, `channelId` |
+| `CHANNEL_SELECT` | The user clicks a different channel | `channelId`, `guildId` |
+| `VOICE_STATE_UPDATE` | Someone joins/leaves/mutes in VC | `userId`, `channelId`, `mute`, `deaf` |
+| `GUILD_MEMBER_ADD` | Someone joins a server | `guildId`, `user` |
+| `TYPING_START` | Someone starts typing | `userId`, `channelId` |

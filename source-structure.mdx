@@ -1,0 +1,69 @@
+---
+title: "Source Structure"
+sidebarTitle: "Source Structure"
+description: "A practical map of the Nightcord repository so the documentation matches the local source code layout."
+---
+
+Nightcord is a TypeScript source tree. The documentation site lives in a separate folder and is not compiled into the client.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `src` | Main TypeScript source for the client mod, APIs, components, plugins, and Webpack patching. |
+| `src/plugins` | Stock Vencord plugins included by the build. |
+| `src/nightcordplugins` | Nightcord-specific bundled plugins in this fork. |
+| `src/api` | Runtime APIs used by plugins — settings, commands, messages, context menus, badges, and notifications. |
+| `src/components` | Reusable UI components used by settings pages and plugin UIs. |
+| `src/webpack` | Webpack module finders, common Discord modules, and patching utilities. |
+| `src/main` | Desktop-side Electron code, updater helpers, CSP handling, installer IPC, and native integration. |
+| `browser` | Web extension and userscript entry points. |
+| `scripts` | Build, installer, lint, type generation, and plugin metadata scripts. |
+| `dist` | Generated build output. Do not edit by hand. |
+
+## Build commands
+
+Run these from the repository root:
+
+| Command | What it does |
+|---|---|
+| `pnpm install --frozen-lockfile` | Installs the exact dependencies from `pnpm-lock.yaml`. |
+| `pnpm build` | Builds the desktop client mod. |
+| `pnpm buildStandalone` | Builds a standalone desktop bundle. |
+| `pnpm buildWeb` | Builds the browser extension output. |
+| `pnpm watch` | Rebuilds the desktop target as files change. |
+| `pnpm watchWeb` | Rebuilds the web target as files change. |
+| `pnpm inject` | Installs the built desktop bundle into Discord. |
+| `pnpm uninject` | Removes the injected desktop bundle. |
+| `pnpm repair` | Re-runs the installer repair flow. |
+| `pnpm testTsc` | Runs TypeScript checking with `tsc --noEmit`. |
+| `pnpm lint` | Runs ESLint. |
+| `pnpm generatePluginJson` | Regenerates plugin metadata. |
+
+## Plugin folder choice
+
+Use the folder that matches the kind of plugin you are editing:
+
+| Folder | Use it for |
+|---|---|
+| `src/plugins/<name>` | Upstream-style Vencord plugin changes. |
+| `src/nightcordplugins/<name>` | Nightcord-specific plugins bundled by this fork. |
+
+Platform suffixes are part of the build filters. For example, `.desktop`, `.web`, `.dev`, `.discordDesktop`, and `.vesktop` folders restrict where a plugin is included.
+
+## TypeScript aliases
+
+The source uses aliases from `tsconfig.json`:
+
+| Alias | Points to |
+|---|---|
+| `@api/*` | `src/api/*` |
+| `@components/*` | `src/components/*` |
+| `@utils/*` | `src/utils/*` |
+| `@webpack` | `src/webpack/webpack` |
+| `@webpack/common` | `src/webpack/common` |
+| `@plugins/*` | Plugin import paths resolved by the build. |
+
+<Tip>
+  Avoid `../../` when one of these aliases fits. The project is already configured to resolve them.
+</Tip>

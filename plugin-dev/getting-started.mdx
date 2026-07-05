@@ -1,0 +1,77 @@
+---
+title: "Developer Setup"
+sidebarTitle: "Dev Setup"
+description: "Set up the Nightcord repository for plugin development."
+---
+
+Plugin development happens inside the Nightcord source tree. You do not need a separate plugin template or `manifest.json`.
+
+## Requirements
+
+- Node.js 22 or newer.
+- `pnpm`.
+- A local clone of Nightcord.
+- Discord desktop for testing desktop injection, or a browser target for `pnpm buildWeb`.
+
+## Setup
+
+<Steps>
+  <Step title="Install dependencies">
+    From the repository root:
+
+    ```bash
+    pnpm install --frozen-lockfile
+    ```
+  </Step>
+  <Step title="Choose a plugin folder">
+    Use `src/nightcordplugins/<name>` for Nightcord-specific bundled plugins, or `src/plugins/<name>` for stock Vencord plugin changes.
+  </Step>
+  <Step title="Build in watch mode">
+    For desktop work:
+
+    ```bash
+    pnpm watch
+    ```
+
+    For web work:
+
+    ```bash
+    pnpm watchWeb
+    ```
+  </Step>
+  <Step title="Inject or reload">
+    Use `pnpm inject` after a desktop build, then restart Discord. For web, reload the extension output from `dist`.
+  </Step>
+</Steps>
+
+## Validation commands
+
+Run focused checks before committing plugin work:
+
+```bash
+pnpm testTsc
+pnpm lint
+pnpm lint:patches
+pnpm generatePluginJson
+```
+
+If your plugin includes CSS:
+
+```bash
+pnpm lint-styles
+```
+
+## New plugin checklist
+
+- Add the SPDX header at the top of each new source file.
+- Export `definePlugin({ ... })` as the default export.
+- Include `name`, `description`, and `authors`.
+- Use `Devs` for authors.
+- Add `dependencies` for imperative API usage.
+- Prefer declarative plugin fields.
+- Clean up every timer, listener, observer, subscription, and manual registration.
+- Regenerate plugin metadata with `pnpm generatePluginJson`.
+
+<Tip>
+  Keep the first version in one file. Split only when a second file is genuinely reusable or the plugin grows past a comfortable size.
+</Tip>

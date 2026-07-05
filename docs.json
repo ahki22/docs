@@ -1,72 +1,100 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Nightcord",
+  "theme": "almond",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#7c6fff",
+    "light": "#c4beff",
+    "dark": "#4b3fd4"
   },
   "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
   },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+  "topbarLinks": [
+    {
+      "name": "Website",
+      "url": "https://nightcord.st"
     }
+  ],
+  "topbarCtaButton": {
+    "name": "Download",
+    "url": "https://nightcord.st/download"
   },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "source-structure",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization/settings",
+              "customization/plugins",
+              "customization/themes"
+            ]
+          },
+          {
+            "group": "Features",
+            "pages": [
+              "features/overview",
+              "features/message-tweaks",
+              "features/privacy",
+              "features/keybinds"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "troubleshooting/faq",
+              "troubleshooting/common-issues",
+              "troubleshooting/uninstall"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Plugin Dev",
+        "groups": [
+          {
+            "group": "Start Here",
+            "pages": [
+              "plugin-dev/overview",
+              "plugin-dev/getting-started"
+            ]
+          },
+          {
+            "group": "API Reference",
+            "pages": [
+              "plugin-dev/api/modules",
+              "plugin-dev/api/events",
+              "plugin-dev/api/components"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "plugin-dev/guides/first-plugin",
+              "plugin-dev/guides/publishing"
+            ]
+          }
+        ]
+      }
     ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "github": "https://source.nightcord.st/nightcord/nightcord"
     }
   }
 }

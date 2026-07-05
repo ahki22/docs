@@ -1,20 +1,73 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "Nightcord"
+sidebarTitle: "Home"
+description: "Documentation for installing, building, configuring, and extending Nightcord."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+Nightcord is a Discord client mod built on the Vencord architecture. You can install it with the official installer, or build it from source — a TypeScript client mod with desktop injection, web builds, QuickCSS, plugin settings, and a large bundled plugin catalog.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<Button href="https://source.nightcord.st/nightcord/nightcord">
+  View source code on Gitea
+</Button>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+<CardGroup cols={2}>
+  <Card title="Install Nightcord" icon="download" href="/installation">
+    Use the official installer, build with `pnpm`, inject into Discord, or create the web extension output.
+  </Card>
+  <Card title="Official installer" icon="box-archive" href="https://nightcord.st/download">
+    Download Nightcord directly from the official website.
+  </Card>
+  <Card title="Source structure" icon="folder-tree" href="/source-structure">
+    Learn where client code, APIs, plugins, browser builds, and scripts live.
+  </Card>
+  <Card title="Plugins" icon="puzzle-piece" href="/customization/plugins">
+    Understand and manage the plugins bundled with Nightcord.
+  </Card>
+  <Card title="Plugin development" icon="code" href="/plugin-dev/overview">
+    Create plugins using the same APIs and conventions used in the repository.
+  </Card>
+  <Card title="Themes" icon="paintbrush" href="/customization/themes">
+    Customize Discord with QuickCSS, local themes, and remote theme links.
+  </Card>
+</CardGroup>
+
+## What this site covers
+
+<CardGroup cols={3}>
+  <Card title="Build workflow" icon="terminal">
+    `pnpm build`, `pnpm buildWeb`, `pnpm inject`, `pnpm uninject`, and validation scripts.
+  </Card>
+  <Card title="Settings UI" icon="sliders">
+    Nightcord Settings, Plugins, Themes, Updater, Cloud, and Backup & Restore.
+  </Card>
+  <Card title="QuickCSS and themes" icon="paintbrush">
+    Local themes, online theme links, QuickCSS, and backupable CSS state.
+  </Card>
+  <Card title="Plugin architecture" icon="boxes">
+    `definePlugin`, settings schemas, declarative fields, flux handlers, and Webpack patches.
+  </Card>
+  <Card title="Desktop and web" icon="desktop">
+    Desktop injection through `src/main` and browser extension output through `browser`.
+  </Card>
+  <Card title="Troubleshooting" icon="life-ring">
+    Recovery steps for dependency errors, failed injection, stale builds, and plugin crashes.
+  </Card>
+</CardGroup>
+
+## Start in three steps
+
+<Steps>
+  <Step title="Download or clone">
+    Use the [official installer](https://nightcord.st/download) for the quickest setup, or clone [nightcord/nightcord](https://source.nightcord.st/nightcord/nightcord) to build from source.
+  </Step>
+  <Step title="Build the target you need">
+    For source builds, use `pnpm build` for the desktop bundle or `pnpm buildWeb` for the browser extension output in `dist`.
+  </Step>
+  <Step title="Run Nightcord">
+    Use `pnpm inject` for Discord desktop, or load the generated web extension from `dist` in a supported browser.
+  </Step>
+</Steps>
+
+<Warning>
+  Client mods may violate Discord's Terms of Service. Use Nightcord at your own risk and review code before running builds from any fork.
+</Warning>

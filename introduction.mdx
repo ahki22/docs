@@ -1,0 +1,60 @@
+---
+title: "Introduction"
+sidebarTitle: "Introduction"
+description: "What Nightcord is, what it inherits from Vencord, and how this documentation maps to the source tree."
+---
+
+Nightcord is a Discord client mod with both an installer and a source build workflow. It inherits the Vencord plugin architecture and adds Nightcord-specific plugins, settings polish, and local build flows.
+
+<Button href="https://source.nightcord.st/nightcord/nightcord">
+  View source code on Gitea
+</Button>
+
+The project is not a separate Discord client. It patches or injects code into Discord's client, then runs plugins, QuickCSS, settings sync, and UI integrations inside Discord's renderer.
+
+## What Nightcord adds
+
+<CardGroup cols={2}>
+  <Card title="Large plugin catalog" icon="puzzle-piece">
+    Plugins are compiled from `src/plugins` and `src/nightcordplugins`, covering hundreds of features.
+  </Card>
+  <Card title="QuickCSS and themes" icon="paintbrush">
+    QuickCSS, local themes, online theme links, and theme activation settings are stored through the shared settings system.
+  </Card>
+  <Card title="Desktop and web builds" icon="desktop">
+    Desktop builds use `src/main` and `pnpm inject`; web builds use the `browser` entry points and `pnpm buildWeb`.
+  </Card>
+  <Card title="Developer tooling" icon="wrench">
+    The repo includes linting, TypeScript checks, patch linting, plugin metadata generation, and Patch Helper.
+  </Card>
+  <Card title="NightcordAI" icon="sparkles">
+    AI chat integration powered by Groq, replacing the Shop button in the DM panel. Uses your own API key.
+  </Card>
+  <Card title="VoiceDictation" icon="microphone">
+    Real-time voice dictation via Groq Whisper — free with the same API key as NightcordAI.
+  </Card>
+</CardGroup>
+
+## Source-backed scope
+
+This site documents features visible in the local repository:
+
+| Area | Source path |
+|---|---|
+| Plugin API and lifecycle | `src/utils/types.ts`, `src/api`, `src/webpack` |
+| Settings UI | `src/plugins/_core/settings.tsx`, `src/components/settings` |
+| Themes and QuickCSS | `src/api/Themes.ts`, `src/components/ThemeSettings` |
+| Desktop injection and updater | `src/main`, `scripts/runInstaller.mjs` |
+| Browser extension and userscript | `browser`, `scripts/build/buildWeb.mjs` |
+| Bundled plugins | `src/plugins`, `src/nightcordplugins` |
+
+## Who should read this
+
+- Users who want to build and inject Nightcord from source.
+- Contributors who need to understand the project layout before editing code.
+- Plugin developers who want examples that match the real aliases and APIs used here.
+- Maintainers who need a documentation site that can live beside the client source.
+
+<Info>
+  If a page mentions a command, API, setting tab, or folder, it should exist in this repository. That is the main compatibility goal of this website.
+</Info>

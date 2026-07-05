@@ -1,0 +1,56 @@
+---
+title: "FAQ"
+sidebarTitle: "FAQ"
+description: "Answers to common Nightcord questions about installation, injection, settings, plugins, and safety."
+---
+
+<Accordion title="How do I install Nightcord?">
+  The easiest way is to download the official installer from [nightcord.st/download](https://nightcord.st/download). For source builds: clone the repo, install dependencies with `pnpm install --frozen-lockfile`, build with `pnpm build`, then inject with `pnpm inject`.
+</Accordion>
+
+<Accordion title="Which Node.js version should I use?">
+  Use Node.js 22 or newer for source builds. The project uses `pnpm` for package management.
+</Accordion>
+
+<Accordion title="Where do plugins come from?">
+  Bundled plugins are discovered from `src/plugins` and `src/nightcordplugins`. The Plugins tab reflects what was included in your build target.
+</Accordion>
+
+<Accordion title="Why do some plugins require a restart?">
+  Plugins with Webpack patches often cannot be fully enabled or disabled live. The Plugins tab tracks those changes and asks you to restart when needed.
+</Accordion>
+
+<Accordion title="How do I update Nightcord from source?">
+  Pull the latest source, install dependencies if the lockfile changed, rebuild, and inject again:
+
+  ```bash
+  git pull
+  pnpm install --frozen-lockfile
+  pnpm build
+  pnpm inject
+  ```
+</Accordion>
+
+<Accordion title="How do I back up my settings?">
+  Open **Nightcord Settings > Backup & Restore**. You can export all settings, plugin settings, QuickCSS, or DataStore data.
+</Accordion>
+
+<Accordion title="Is using Nightcord risk-free?">
+  No. Client mods may violate Discord's Terms of Service, and plugins run inside your Discord client context. Review source before building or enabling unfamiliar plugins.
+</Accordion>
+
+<Accordion title="How do I use NightcordAI?">
+  Enable the `NightcordAI` plugin from **Nightcord Settings > Plugins**, open its settings with the cog wheel, and enter your [Groq API key](https://console.groq.com/keys). The AI button will appear in the DM panel replacing the Shop button.
+</Accordion>
+
+<Accordion title="How do I use VoiceDictation?">
+  Enable the `VoiceDictation` plugin and set your Groq API key in its settings. It uses the same key as NightcordAI. Press the dictation button in the chat bar to start recording.
+</Accordion>
+
+<Accordion title="Nightcord doesn't appear in Discord settings after injecting.">
+  Make sure `pnpm build` completed successfully, then run `pnpm inject` again. Fully quit Discord (including the system tray), then relaunch it. If it still doesn't appear, run `pnpm repair`.
+</Accordion>
+
+<Accordion title="How do I report a bug?">
+  Open an issue on [the Gitea repository](https://source.nightcord.st/nightcord/nightcord) or join the [Discord server](https://nightcord.st). Include your OS, build target, the command that failed, relevant terminal output, and the plugin or setting involved.
+</Accordion>

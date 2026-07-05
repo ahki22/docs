@@ -1,0 +1,142 @@
+---
+title: "Your First Plugin"
+sidebarTitle: "First Plugin"
+description: "A step-by-step tutorial on building a Nightcord plugin from scratch."
+---
+
+In this guide, we will build a simple Nightcord plugin that adds a button to the chat bar and shows a toast notification when clicked.
+
+## 1. Create the plugin folder
+
+Navigate to `src/nightcordplugins` in your Nightcord repository. Create a new folder called `HelloNightcord`.
+
+Inside that folder, create a file named `index.tsx`.
+
+## 2. The basic structure
+
+Open `index.tsx` and add the boilerplate for a Nightcord plugin:
+
+```tsx
+/*
+ * Nightcord, a Discord client mod
+ * Copyright (c) 2026 Nightcord and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import definePlugin from "@utils/types";
+
+export default definePlugin({
+    name: "HelloNightcord",
+    description: "My first Nightcord plugin.",
+    authors: [{ name: "Nightcord", id: 0n }],
+    enabledByDefault: true,
+    
+    start() {
+        console.log("HelloNightcord started!");
+    },
+    
+    stop() {
+        console.log("HelloNightcord stopped!");
+    }
+});
+```
+
+## 3. Adding a Chat Bar Button
+
+Instead of manually patching the chat bar UI, Nightcord provides a declarative API called `chatBarButton`. Let's add it to our plugin object.
+
+```tsx
+import definePlugin from "@utils/types";
+import { showToast } from "@api/Notifications";
+import { React } from "@webpack/common";
+
+export default definePlugin({
+    name: "HelloNightcord",
+    description: "My first Nightcord plugin.",
+    authors: [{ name: "Nightcord", id: 0n }],
+    enabledByDefault: true,
+    
+    // Declarative API for the chat bar
+    chatBarButton: {
+        // An SVG icon for the button
+        icon: () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+            </svg>
+        ),
+        tooltip: "Say Hello",
+        action: () => {
+            showToast({
+                title: "Hello!",
+                content: "Welcome to Nightcord plugin development.",
+                type: "success"
+            });
+        }
+    },
+});
+```
+
+## 4. Test it
+
+1. Make sure you are running the compiler in watch mode: `pnpm watch`
+2. Run the injector if you haven't already: `pnpm inject`
+3. Restart Discord (Ctrl+R).
+
+Go to any text channel. Next to the chat input bar, you will see a new "+" icon (or the icon you provided). When you hover over it, it will say "Say Hello". Clicking it will trigger a green toast notification in the bottom right corner of Discord.
+
+## 5. Adding Settings
+
+Let's make the toast message customizable. 
+
+```tsx
+import definePlugin, { OptionType } from "@utils/types";
+import { definePluginSettings } from "@api/Settings";
+import { showToast } from "@api/Notifications";
+import { React } from "@webpack/common";
+
+const settings = definePluginSettings({
+    customMessage: {
+        type: OptionType.STRING,
+        description: "The message to show in the toast",
+        default: "Welcome to Nightcord plugin development.",
+        restartNeeded: false
+    }
+});
+
+export default definePlugin({
+    name: "HelloNightcord",
+    description: "My first Nightcord plugin with settings.",
+    authors: [{ name: "Nightcord", id: 0n }],
+    enabledByDefault: true,
+    settings, // Attach settings to the plugin
+    
+    chatBarButton: {
+        icon: () => (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z" />
+            </svg>
+        ),
+        tooltip: "Say Hello",
+        action: () => {
+            showToast({
+                title: "Hello!",
+                // Access the current value of the setting:
+                content: settings.store.customMessage, 
+                type: "success"
+            });
+        }
+    },
+});
+```
+
+Now, if you go to **Nightcord Settings > Plugins** and search for `HelloNightcord`, you will see a cog wheel icon on the plugin card. Click it to open the settings, change the message, and test your button again!
+
+## 6. Generate Metadata
+
+Whenever you create a new plugin or change its name/description, run the metadata generator so it shows up correctly in builds:
+
+```bash
+pnpm generatePluginJson
+```
+
+Congratulations, you've built your first Nightcord plugin!
